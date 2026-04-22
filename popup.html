@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maps Lead Scraper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Maps Lead Scraper</h1>
+      <p class="subtitle">Capture leads from Google Maps search results</p>
+    </header>
+
+    <div id="not-maps" class="notice hidden">
+      <p>Navigate to <strong>Google Maps</strong> and search for businesses to start scraping.</p>
+    </div>
+
+    <div id="controls">
+      <button id="btn-scrape" class="btn btn-primary">
+        Scrape All Leads
+      </button>
+      <p class="hint">Opens each result to capture full details</p>
+
+      <div id="progress" class="hidden">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="progress-text" id="progress-text">Starting...</p>
+        <button id="btn-stop" class="btn btn-danger btn-small">Stop</button>
+      </div>
+
+      <div id="stats" class="hidden">
+        <div class="stat-row">
+          <span class="stat-label">Leads Captured:</span>
+          <span class="stat-value" id="lead-count">0</span>
+        </div>
+      </div>
+
+      <div id="actions" class="hidden">
+        <button id="btn-export" class="btn btn-success">
+          Export to CSV
+        </button>
+        <button id="btn-enrich" class="btn btn-success">
+          Send to Enricher
+        </button>
+        <button id="btn-clear" class="btn btn-danger btn-small">
+          Clear
+        </button>
+      </div>
+
+      <div id="enrich-setup" class="hidden">
+        <label for="enricher-url">Enricher URL:</label>
+        <input type="text" id="enricher-url" value="http://localhost:3500" placeholder="http://localhost:3500">
+        <label for="enricher-key">OpenAI API Key:</label>
+        <input type="password" id="enricher-key" placeholder="sk-...">
+        <button id="btn-enrich-go" class="btn btn-primary">Start Enrichment</button>
+        <button id="btn-enrich-cancel" class="btn btn-danger btn-small">Cancel</button>
+        <p id="enrich-status" class="hint"></p>
+      </div>
+    </div>
+
+    <div id="preview" class="hidden">
+      <h3>Preview <span id="preview-count"></span></h3>
+      <div class="table-wrapper">
+        <table id="leads-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Website</th>
+              <th>Socials</th>
+            </tr>
+          </thead>
+          <tbody id="leads-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

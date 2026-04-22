@@ -1,0 +1,33 @@
+# OSX
+.DS_Store
+
+# Node (if you add any build tooling)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+build/
+
+# Packaged extension
+*.zip
+*.crx
+*.pem
+key.pem
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log

@@ -20,11 +20,57 @@ header {
   margin-bottom: 14px;
 }
 
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 header h1 {
   font-size: 16px;
   font-weight: 700;
   color: #1a73e8;
 }
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #555;
+}
+.icon-btn:hover { background: #e8eaed; color: #1a73e8; }
+
+#settings-panel {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+#settings-panel label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 4px;
+  margin-top: 8px;
+}
+#settings-panel label:first-child { margin-top: 0; }
+#settings-panel input,
+#settings-panel select {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 12px;
+  margin-bottom: 4px;
+  background: white;
+}
+.settings-actions { display: flex; gap: 6px; margin-top: 8px; }
+#settings-status { margin-top: 6px; color: #1a73e8; font-weight: 500; }
 
 .subtitle {
   font-size: 11px;
@@ -38,6 +84,23 @@ header h1 {
   margin-top: 4px;
   margin-bottom: 10px;
 }
+
+.mode-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #333;
+}
+.mode-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  user-select: none;
+}
+.mode-option input[type="radio"] { margin: 0; cursor: pointer; }
+.mode-option span { line-height: 1; }
 
 .notice {
   background: #fff3cd;
@@ -224,48 +287,3 @@ td a {
   padding: 8px;
 }
 
-#enrich-setup {
-  background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 12px;
-  margin-top: 10px;
-}
-
-#enrich-setup label {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  color: #555;
-  margin-bottom: 3px;
-  margin-top: 8px;
-}
-
-#enrich-setup label:first-child {
-  margin-top: 0;
-}
-
-#enrich-setup input {
-  width: 100%;
-  padding: 7px 10px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  font-size: 12px;
-  margin-bottom: 4px;
-}
-
-#enrich-setup .btn {
-  margin-top: 8px;
-}
-
-#enrich-setup .btn-small {
-  width: auto;
-  margin-top: 6px;
-  margin-left: 8px;
-}
-
-#enrich-status {
-  margin-top: 8px;
-  font-weight: 500;
-  color: #1a73e8;
-}

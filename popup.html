@@ -9,19 +9,77 @@
 <body>
   <div class="container">
     <header>
-      <h1>Maps Lead Scraper</h1>
+      <div class="header-row">
+        <h1>Maps Lead Scraper</h1>
+        <div style="display:flex;gap:4px">
+          <button id="btn-detach" class="icon-btn" title="Open in a separate window so it stays open when you switch tabs">↗</button>
+          <button id="btn-settings" class="icon-btn" title="Settings">⚙</button>
+        </div>
+      </div>
       <p class="subtitle">Capture leads from Google Maps search results</p>
     </header>
+
+    <div id="settings-panel" class="hidden">
+      <label for="ai-provider">AI Provider</label>
+      <select id="ai-provider">
+        <option value="openai">OpenAI (cloud)</option>
+        <option value="local">Local — Qwen via Ollama</option>
+      </select>
+
+      <div id="openai-settings">
+        <label for="api-key">OpenAI API Key</label>
+        <input type="password" id="api-key" placeholder="sk-...">
+        <label for="openai-model">Model</label>
+        <input type="text" id="openai-model" placeholder="gpt-4o-mini">
+        <p class="hint">Used to extract every CSV field from each business detail panel. Stored locally; sent only to OpenAI.</p>
+      </div>
+
+      <div id="local-settings" class="hidden">
+        <label for="local-base-url">Ollama Base URL</label>
+        <input type="text" id="local-base-url" placeholder="http://localhost:11434/v1">
+        <label for="local-model">Model</label>
+        <select id="local-model"></select>
+        <button id="btn-detect-models" type="button" class="btn btn-small">🔄 Detect installed models</button>
+        <p id="local-model-status" class="hint"></p>
+        <p class="hint">Runs fully on your machine via <strong>Ollama</strong> — nothing leaves your computer. Models are auto-detected from your Ollama. If the list is empty, make sure Ollama is running with <code>OLLAMA_ORIGINS=*</code> and that you've pulled a model.</p>
+      </div>
+
+      <div class="settings-actions">
+        <button id="btn-save-key" class="btn btn-primary btn-small">Save</button>
+        <button id="btn-close-settings" class="btn btn-small">Close</button>
+      </div>
+      <p id="settings-status" class="hint"></p>
+
+      <hr style="border:none;border-top:1px solid #e0e0e0;margin:14px 0">
+      <p style="font-size:11px;font-weight:600;color:#555;margin-bottom:4px">Reset</p>
+      <p class="hint" style="margin-top:0">Clears the API key, scrape state, captured leads, logs, last auto-save, and mode preference. Used when the extension is stuck or you want a clean slate.</p>
+      <button id="btn-reset-all" class="btn btn-danger btn-small">Reset all data</button>
+    </div>
 
     <div id="not-maps" class="notice hidden">
       <p>Navigate to <strong>Google Maps</strong> and search for businesses to start scraping.</p>
     </div>
 
+    <div id="no-key" class="notice hidden">
+      <p>⚠ AI provider not configured. Click the ⚙ in the top-right to set it up.</p>
+    </div>
+
     <div id="controls">
+      <div class="mode-row">
+        <label class="mode-option">
+          <input type="radio" name="scrape-mode" value="full" id="mode-full" checked>
+          <span>Full scrape</span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="scrape-mode" value="test" id="mode-test">
+          <span>Test mode (1 result)</span>
+        </label>
+      </div>
+
       <button id="btn-scrape" class="btn btn-primary">
         Scrape All Leads
       </button>
-      <p class="hint">Opens each result to capture full details</p>
+      <p class="hint" id="scrape-hint">Opens each result to capture full details</p>
 
       <div id="progress" class="hidden">
         <div class="progress-bar">
@@ -42,22 +100,14 @@
         <button id="btn-export" class="btn btn-success">
           Export to CSV
         </button>
-        <button id="btn-enrich" class="btn btn-success">
-          Send to Enricher
-        </button>
         <button id="btn-clear" class="btn btn-danger btn-small">
           Clear
         </button>
       </div>
 
-      <div id="enrich-setup" class="hidden">
-        <label for="enricher-url">Enricher URL:</label>
-        <input type="text" id="enricher-url" value="http://localhost:3500" placeholder="http://localhost:3500">
-        <label for="enricher-key">OpenAI API Key:</label>
-        <input type="password" id="enricher-key" placeholder="sk-...">
-        <button id="btn-enrich-go" class="btn btn-primary">Start Enrichment</button>
-        <button id="btn-enrich-cancel" class="btn btn-danger btn-small">Cancel</button>
-        <p id="enrich-status" class="hint"></p>
+      <div id="diagnostics" style="margin-top:12px;padding-top:10px;border-top:1px solid #e0e0e0;display:flex;align-items:center;gap:8px;font-size:11px;color:#666">
+        <button id="btn-save-logs" class="btn btn-small" style="font-size:11px;padding:4px 10px" title="Download a diagnostic log of the last scrape">📋 Save logs</button>
+        <span id="log-count">No logs yet</span>
       </div>
     </div>
 

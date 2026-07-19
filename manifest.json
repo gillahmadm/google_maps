@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Google Maps Lead Scraper",
-  "version": "1.1.0",
+  "version": "1.14.0",
   "description": "Capture lead details from Google Maps search results and export to CSV",
-  "permissions": ["activeTab", "scripting", "downloads"],
-  "host_permissions": ["https://www.google.com/maps/*", "http://localhost:*/*"],
+  "permissions": ["activeTab", "scripting", "downloads", "storage", "power"],
+  "host_permissions": ["https://www.google.com/maps/*", "https://api.openai.com/*", "http://localhost/*", "http://127.0.0.1/*"],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
